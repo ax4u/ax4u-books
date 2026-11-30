@@ -3,12 +3,13 @@ import GobibiShell from "@/app/components/gobibi/GobibiShell";
 import PageHero from "@/app/components/gobibi/PageHero";
 import { pageSocialMetadata } from "@/lib/site-metadata";
 import JinhaeMapExplorer from "./JinhaeMapExplorer";
+import PorpoiseDirectory from "./PorpoiseDirectory";
 import styles from "./porpoise-map.module.css";
 import "./jinhae-map.global.css";
 
 const title = "진해 바다 상괭이 지도 — 언제, 어디로 나가야 만날까 | GOBIBI";
 const description =
-  "진해만 상괭이 먹이사냥 지도. 월·시간대·출항지를 고르면 기대 조우 확률과 추천 수역, 개략 항로를 보여 드려요. 멸치·전어·숭어·학꽁치·갈치·두족류·갑각류 시즌과 현장 수칙, 조사 기관 안내까지.";
+  "진해만 상괭이 먹이사냥 지도. 월·시간대·출항지를 고르면 기대 조우 확률과 추천 수역, 개략 항로를 보여 드려요. 멸치·전어·숭어·학꽁치·갈치·두족류·갑각류 시즌과 현장 수칙, 경남·부울경 현장 기관 연락처, 전국 시민과학·보호단체, 상괭이 그림책·다큐 목록까지.";
 
 export const metadata: Metadata = {
   ...pageSocialMetadata("/jinhae-map"),
@@ -56,48 +57,6 @@ const RULES = [
   {
     title: "만조·간조 1~2시간 전후",
     text: "조류가 움직일 때 먹이활동이 늘어요. 반대로 조류와 바람이 반대면 파고가 금방 높아지니, 물때와 풍향을 함께 보세요.",
-  },
-];
-
-const ORGS = [
-  {
-    name: "해양동물생태보전연구소 MARC",
-    role: "상괭이의 음향·행동·형태를 연구하고, 남해와 부산에서 시민 과학 강연을 열어요.",
-    links: [
-      { label: "홈페이지 ↗", href: "https://marckorea718.org/" },
-      { label: "인스타그램 ↗", href: "https://www.instagram.com/marckorea718/" },
-    ],
-  },
-  {
-    name: "국립수산과학원 고래연구소",
-    role: "가덕도와 남해안의 목시·음향 조사, 혼획·분포 조사를 맡는 국가 연구 기관이에요.",
-    links: [{ label: "기관 안내 ↗", href: "https://www.nifs.go.kr/contents/actionContentsCons0058.do" }],
-  },
-  {
-    name: "핫핑크돌핀스",
-    role: "토종돌고래 상괭이와 남방큰돌고래를 지키는 현장 모니터링 단체예요.",
-    links: [
-      { label: "홈페이지 ↗", href: "http://hotpinkdolphins.org/" },
-      { label: "인스타그램 ↗", href: "https://www.instagram.com/hotpinkdolphins/" },
-    ],
-  },
-  {
-    name: "거제자연의벗 · 거제에코투어",
-    role: "거제 옥포만 일대에서 상괭이와 숭어떼를 목격하고 기록해요.",
-    links: [
-      { label: "인스타그램 ↗", href: "https://www.instagram.com/geojedo_captain/" },
-      { label: "유튜브 ↗", href: "http://www.youtube.com/@Geojedocaptain" },
-    ],
-  },
-  {
-    name: "부산녹색연합",
-    role: "가덕도 외양포·대항항 일대 탐사와 해양생태 감시를 이어가요.",
-    links: [{ label: "홈페이지 ↗", href: "https://green-busan.org/" }],
-  },
-  {
-    name: "마창진환경운동연합",
-    role: "진해만 해양생태 모니터링과 지역 환경 운동을 함께해요.",
-    links: [{ label: "홈페이지 ↗", href: "https://mcj.ekfem.or.kr/" }],
   },
 ];
 
@@ -275,33 +234,19 @@ export default function JinhaeMapPage() {
 
         <section id="who" className={styles.band} aria-labelledby="who-title">
           <div className={styles.sectionMeta}>
-            <span>05 — WHO STUDIES THEM</span>
-            <span>현장에서 상괭이를 지켜보는 사람들</span>
+            <span>05 — WHO TO CALL &amp; WHAT TO READ</span>
+            <span>현장 기관 · 보호단체 · 그림책</span>
           </div>
           <div className={styles.sectionHeading}>
-            <h2 id="who-title">상괭이를 기록하는 사람들.</h2>
+            <h2 id="who-title">상괭이를 지키고, 쓰는 사람들.</h2>
             <p>
               이 지도의 숫자는 이들의 조사와 기록 위에 서 있어요.
               <br />
-              더 정확한 소식은 각 기관의 채널에서 확인할 수 있어요.
+              문의할 곳과 아이와 함께 읽을 책을 한자리에 모았어요.
             </p>
           </div>
 
-          <div className={styles.directory}>
-            {ORGS.map((org) => (
-              <article key={org.name} className={styles.orgCard}>
-                <h3>{org.name}</h3>
-                <p className={styles.orgRole}>{org.role}</p>
-                <div className={styles.orgLinks}>
-                  {org.links.map((link) => (
-                    <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+          <PorpoiseDirectory />
         </section>
 
         <section id="sources" className={styles.band} aria-labelledby="sources-title">
