@@ -447,7 +447,7 @@
   display: grid;
   grid-template-columns: .9fr 1.1fr;
   gap: 24px 30px;
-  align-items: start;
+  align-items: center;
   padding: 24px 26px;
   border: 1px solid var(--ink);
   border-radius: 22px;
@@ -458,10 +458,10 @@
 .emergencyIntro p { margin: 0; font-size: 11px; line-height: 1.9; color: #2c4a5e; }
 .emergencyList { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .emergencyList li {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 3px 10px;
+  gap: 2px 10px;
   padding: 8px 12px;
   border: 1px solid #12375a33;
   border-radius: 12px;
@@ -469,7 +469,7 @@
   font-size: 11px;
   line-height: 1.6;
 }
-.emergencyLabel { flex: 1 1 128px; font-size: 9.5px; font-weight: 900; letter-spacing: .03em; }
+.emergencyLabel { font-size: 9.5px; font-weight: 900; letter-spacing: .03em; }
 .emergencyList a {
   font-size: 12px;
   font-weight: 900;
@@ -477,10 +477,11 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   white-space: nowrap;
+  text-align: right;
 }
 .emergencyList a:hover { color: var(--ink); }
-.emergencyList small { flex-basis: 100%; font-size: 9px; font-weight: 700; color: #35536a; }
-.emergencyNoNumber { font-size: 11px; font-weight: 900; color: var(--ink); }
+.emergencyList small { grid-column: 1 / -1; font-size: 9px; font-weight: 700; color: #35536a; }
+.emergencyNoNumber { font-size: 11px; font-weight: 900; color: var(--ink); text-align: right; }
 
 /* tabs */
 .dirTabs { display: flex; flex-wrap: wrap; gap: 8px; }
