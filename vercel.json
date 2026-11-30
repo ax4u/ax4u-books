@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run verify:exhibition-assets && npm run build:exhibition",
+  "buildCommand": "node scripts/verify-production-preservation.cjs && npm run verify:exhibition-assets && npm run build:exhibition",
   "crons": [
     {
       "path": "/api/jobs/generate",
